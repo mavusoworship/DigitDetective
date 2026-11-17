@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="456" height="456" viewBox="0 0 456 456" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <!-- Background Badge / Magnifying Glass Base -->
+    <rect x="28" y="28" width="400" height="400" rx="90" fill="#1E293B" />
+    <path d="M 228 100 C 161.725 100 108 153.725 108 220 C 108 286.275 161.725 340 228 340 C 255.438 340 280.605 330.767 300.719 315.281 L 343.438 358 C 349.686 364.249 359.814 364.249 366.062 358 C 372.311 351.751 372.311 341.624 366.062 335.375 L 323.344 292.656 C 338.83 272.542 348 247.375 348 220 C 348 153.725 294.275 100 228 100 Z M 228 132 C 276.601 132 316 171.399 316 220 C 316 268.601 276.601 308 228 308 C 179.399 308 140 268.601 140 220 C 140 171.399 179.399 132 228 132 Z" fill="#6366F1" />
+    
+    <!-- Code Slot Accents inside Lens -->
+    <rect x="178" y="195" width="28" height="50" rx="6" fill="#38BDF8" />
+    <rect x="214" y="195" width="28" height="50" rx="6" fill="#38BDF8" />
+    <rect x="250" y="195" width="28" height="50" rx="6" fill="#38BDF8" />
+</svg>

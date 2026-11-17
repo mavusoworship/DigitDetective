@@ -1,0 +1,224 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="DigitDetective.Views.GamePage" BackgroundImageSource="game_design.png" BackgroundColor="{DynamicResource Bg1}" Shell.NavBarIsVisible="False">
+    <ContentPage.Resources>
+        <!-- One glass button look shared by Start/Pause, New, Hint and Give up -->
+        <Style x:Key="ActionBtn" TargetType="Button" BasedOn="{StaticResource BtnPrimary}">
+            <Setter Property="BackgroundColor" Value="{DynamicResource GlassBgDark}"/>
+            <Setter Property="BorderColor" Value="{DynamicResource Border}"/>
+            <Setter Property="BorderWidth" Value="2"/>
+            <Setter Property="FontFamily" Value="Vademecu"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="MinimumHeightRequest" Value="48"/>
+            <Setter Property="Padding" Value="4,0"/>
+        </Style>
+    </ContentPage.Resources>
+    <Grid>
+        <ScrollView VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout Padding="20,20,20,32" Spacing="14" HorizontalOptions="Fill" MaximumWidthRequest="420">
+                <Grid ColumnDefinitions="*" VerticalOptions="Center" RowDefinitions="Auto,Auto" RowSpacing="8">
+                    <HorizontalStackLayout Grid.Column="0" Spacing="10" VerticalOptions="Center">
+                        <VerticalStackLayout Spacing="1" VerticalOptions="Center">
+                            <Label Text="Digit Detective" FontSize="24" FontAttributes="Bold" TextColor="NavajoWhite" FontFamily="HappyFestive"/>
+                            <Label Text="Crack the 3-digit code" FontSize="12" CharacterSpacing="0" FontAttributes="Bold" TextColor="PapayaWhip" FontFamily="HappyFestive"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Grid.Column="0" Spacing="6" VerticalOptions="Center" Grid.Row="1" HorizontalOptions="End">
+                        <Button Text="📊" Clicked="OnStats" Style="{StaticResource IconBtn}" FontFamily="Figtree" MinimumHeightRequest="48" SemanticProperties.Description="Statistics"/>
+                        <Button Text="⚙️" Clicked="OnSettings" Style="{StaticResource IconBtn}" FontFamily="Figtree" MinimumHeightRequest="48" SemanticProperties.Description="Settings"/>
+                        <Button x:Name="BtnSound" Text="🔊" Clicked="OnToggleSound" Style="{StaticResource IconBtn}" FontFamily="Figtree" MinimumHeightRequest="48" SemanticProperties.Description="Toggle sound"/>
+                    </HorizontalStackLayout>
+                </Grid>
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                    <Border Grid.Column="0" Style="{StaticResource HudCard}" BackgroundColor="{DynamicResource GlassStrokeDark}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Guesses" FontSize="16" FontAttributes="Bold" CharacterSpacing="0" TextColor="NavajoWhite" HorizontalOptions="Center" FontFamily="Outfit"/>
+                            <Label x:Name="HudGuesses" Text="0" FontSize="24" FontAttributes="Bold" TextColor="MintCream" HorizontalOptions="Center" FontFamily="Outfit"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource HudCard}" BackgroundColor="{DynamicResource GlassStrokeDark}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Time" FontSize="16" FontAttributes="Bold" CharacterSpacing="0" TextColor="NavajoWhite" HorizontalOptions="Center" FontFamily="Outfit"/>
+                            <Label x:Name="HudTime" Text="00:00" FontSize="24" FontAttributes="Bold" TextColor="MintCream" HorizontalOptions="Center" FontFamily="Outfit"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource HudCard}" BackgroundColor="{DynamicResource GlassStrokeDark}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Wins" FontSize="16" FontAttributes="Bold" CharacterSpacing="0" TextColor="NavajoWhite" HorizontalOptions="Center" FontFamily="Outfit"/>
+                            <Label x:Name="HudWins" Text="0" FontSize="24" FontAttributes="Bold" TextColor="MintCream" HorizontalOptions="Center" FontFamily="Outfit"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+                <Border BackgroundColor="{DynamicResource GlassStrokeDark}" Stroke="{DynamicResource BorderStrong}" StrokeThickness="0" StrokeShape="RoundRectangle 8" Padding="12,16">
+                    <VerticalStackLayout Spacing="12">
+                        <HorizontalStackLayout HorizontalOptions="Center" Spacing="12">
+                            <Border x:Name="Slot0" Style="{StaticResource Slot}"/>
+                            <Border x:Name="Slot1" Style="{StaticResource Slot}"/>
+                            <Border x:Name="Slot2" Style="{StaticResource Slot}"/>
+                        </HorizontalStackLayout>
+                        <Label x:Name="LblMessage" Text="Start a new case when you’re ready." FontSize="13" TextColor="NavajoWhite" HorizontalTextAlignment="Center" LineBreakMode="WordWrap" FontFamily="Figtree"/>
+                    </VerticalStackLayout>
+                </Border>
+                <Button x:Name="BtnStartPause" Text="▶  Start game" Clicked="OnStartPause" FontSize="20" Style="{StaticResource ActionBtn}"/>
+                <Grid x:Name="Keypad" ColumnDefinitions="*,*,*" RowDefinitions="54,54,54,54" ColumnSpacing="8" RowSpacing="8">
+                    <Button Text="1" Grid.Row="0" Grid.Column="0" Style="{StaticResource Key}" Clicked="OnDigit" FontFamily="Vademecu" MinimumHeightRequest="48" SemanticProperties.Description="Digit 1"/>
+                    <Button Text="2" Grid.Row="0" Grid.Column="1" Style="{StaticResource Key}" Clicked="OnDigit" FontFamily="Vademecu" MinimumHeightRequest="48" SemanticProperties.Description="Digit 2"/>
+                    <Button Text="3" Grid.Row="0" Grid.Column="2" Style="{StaticResource Key}" Clicked="OnDigit" FontFamily="Vademecu" MinimumHeightRequest="48" SemanticProperties.Description="Digit 3"/>
+                    <Button Text="4" Grid.Row="1" Grid.Column="0" Style="{StaticResource Key}" Clicked="OnDigit" FontFamily="Vademecu" MinimumHeightRequest="48" SemanticProperties.Description="Digit 4"/>
+                    <Button Text="5" Grid.Row="1" Grid.Column="1" Style="{StaticResource Key}" Clicked="OnDigit" FontFamily="Vademecu" MinimumHeightRequest="48" SemanticProperties.Description="Digit 5"/>
+                    <Button Text="6" Grid.Row="1" Grid.Column="2" Style="{StaticResource Key}" Clicked="OnDigit" FontFamily="Vademecu" MinimumHeightRequest="48" SemanticProperties.Description="Digit 6"/>
+                    <Button Text="7" Grid.Row="2" Grid.Column="0" Style="{StaticResource Key}" Clicked="OnDigit" FontFamily="Vademecu" MinimumHeightRequest="48" SemanticProperties.Description="Digit 7"/>
+                    <Button Text="8" Grid.Row="2" Grid.Column="1" Style="{StaticResource Key}" Clicked="OnDigit" FontFamily="Vademecu" MinimumHeightRequest="48" SemanticProperties.Description="Digit 8"/>
+                    <Button Text="9" Grid.Row="2" Grid.Column="2" Style="{StaticResource Key}" Clicked="OnDigit" FontFamily="Vademecu" MinimumHeightRequest="48" SemanticProperties.Description="Digit 9"/>
+                    <Button Text="⌫" Grid.Row="3" Grid.Column="0" Style="{StaticResource KeyFn}" Clicked="OnBackspace" FontFamily="Figtree" MinimumHeightRequest="48" SemanticProperties.Description="Delete last digit"/>
+                    <Button Text="0" Grid.Row="3" Grid.Column="1" Style="{StaticResource Key}" Clicked="OnDigit" FontFamily="Vademecu" MinimumHeightRequest="48" SemanticProperties.Description="Digit 0"/>
+                    <Button x:Name="BtnGo" Text="✓" Grid.Row="3" Grid.Column="2" Style="{StaticResource KeyGo}" IsEnabled="False" Clicked="OnSubmit" FontFamily="Figtree" MinimumHeightRequest="48" SemanticProperties.Description="Submit guess"/>
+                </Grid>
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                    <Button Grid.Column="0" Text="↻ New" Clicked="OnNewGame" Style="{StaticResource ActionBtn}"/>
+                    <Button Grid.Column="1" x:Name="BtnHint" Text="💡 Hint (2)" Clicked="OnHint" Style="{StaticResource ActionBtn}"/>
+                    <Button Grid.Column="2" x:Name="BtnQuit" Text="Give up" Clicked="OnQuit" Style="{StaticResource ActionBtn}"/>
+                </Grid>
+                <Border BackgroundColor="{DynamicResource GlassStrokeDark}" Stroke="{DynamicResource GlassStrokeLight}" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="10,12">
+                    <VerticalStackLayout Spacing="8">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" Text="Guess history" FontAttributes="Bold" FontSize="18" TextColor="PapayaWhip" VerticalOptions="Center" FontFamily="Outfit"/>
+                            <Label Grid.Column="1" x:Name="HistoryCount" Text="0 guesses" FontSize="12" TextColor="PapayaWhip" VerticalOptions="Center" FontFamily="Figtree"/>
+                        </Grid>
+
+                        <!-- Column headers (same widths as the rows below) -->
+                        <Grid ColumnDefinitions="56,*,64,84" ColumnSpacing="6">
+                            <Label Grid.Column="0" Text="Guess" FontSize="12" FontAttributes="Bold" TextColor="NavajoWhite" HorizontalTextAlignment="Center" FontFamily="Outfit"/>
+                            <Label Grid.Column="1" Text="Code tried" FontSize="12" FontAttributes="Bold" TextColor="NavajoWhite" HorizontalTextAlignment="Center" FontFamily="Outfit"/>
+                            <Label Grid.Column="2" Text="Hits" FontSize="12" FontAttributes="Bold" TextColor="NavajoWhite" HorizontalTextAlignment="Center" FontFamily="Outfit"/>
+                            <Label Grid.Column="3" Text="Matches" FontSize="12" FontAttributes="Bold" TextColor="NavajoWhite" HorizontalTextAlignment="Center" FontFamily="Outfit"/>
+                        </Grid>
+
+                        <CollectionView x:Name="HistoryList" HeightRequest="200" SelectionMode="None">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="56,*,64,84" ColumnSpacing="6" Margin="0,0,0,6">
+                                        <Border Grid.Column="0" BackgroundColor="{DynamicResource GlassBgDark}" Stroke="{DynamicResource GlassStrokeLight}" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="4,10">
+                                            <Label Text="{Binding Number}" FontSize="15" FontAttributes="Bold" TextColor="PapayaWhip" HorizontalTextAlignment="Center" FontFamily="Outfit"/>
+                                        </Border>
+                                        <Border Grid.Column="1" BackgroundColor="{DynamicResource GlassBgDark}" Stroke="{DynamicResource GlassStrokeLight}" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="4,10">
+                                            <Label Text="{Binding Digits}" FontSize="16" FontAttributes="Bold" CharacterSpacing="2" TextColor="PapayaWhip" HorizontalTextAlignment="Center" FontFamily="Vademecu"/>
+                                        </Border>
+                                        <Border Grid.Column="2" BackgroundColor="{DynamicResource GlassBgDark}" Stroke="{DynamicResource GlassStrokeLight}" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="4,10">
+                                            <Label Text="{Binding Hits}" FontSize="15" FontAttributes="Bold" TextColor="PapayaWhip" HorizontalTextAlignment="Center" FontFamily="Outfit"/>
+                                        </Border>
+                                        <Border Grid.Column="3" BackgroundColor="{DynamicResource GlassBgDark}" Stroke="{DynamicResource GlassStrokeLight}" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="4,10">
+                                            <Label Text="{Binding Matches}" FontSize="15" FontAttributes="Bold" TextColor="PapayaWhip" HorizontalTextAlignment="Center" FontFamily="Outfit"/>
+                                        </Border>
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                            <CollectionView.EmptyView>
+                                <Label Text="No guesses yet — the case is still open." TextColor="PapayaWhip" FontSize="13" HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="0,16" FontFamily="Figtree"/>
+                            </CollectionView.EmptyView>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+        <!-- ========== WIN CELEBRATION OVERLAY ========== -->
+        <Grid x:Name="WinOverlay"
+      IsVisible="False"
+      BackgroundColor="#CC0D0D12"
+      AbsoluteLayout.LayoutBounds="0,0,1,1"
+      AbsoluteLayout.LayoutFlags="All"
+      InputTransparent="False"
+      ZIndex="100">
+
+            <!-- Soft golden radial glow -->
+            <BoxView Color="#33FFD700"
+             WidthRequest="380"
+             HeightRequest="380"
+             HorizontalOptions="Center"
+             VerticalOptions="Center"
+             Opacity="0.6"/>
+
+            <!-- Main celebration card -->
+            <Border x:Name="WinCard"
+            BackgroundColor="#1A1A22"
+            Stroke="#FFD700"
+            StrokeThickness="2.5"
+            StrokeShape="RoundRectangle 24"
+            Padding="28,32"
+            MaximumWidthRequest="340"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Opacity="0"
+            Scale="0.7">
+
+                <VerticalStackLayout Spacing="18" HorizontalOptions="Center">
+
+                    <!-- Trophy / sparkle header -->
+                    <Label Text="🏆"
+                   FontSize="52"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,4"/>
+
+                    <Label Text="CASE CLOSED!"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#FFD700"
+                   FontFamily="HappyFestive"
+                   HorizontalOptions="Center"
+                   CharacterSpacing="1.5"/>
+
+                    <Label x:Name="WinSubtitle"
+                   Text="You cracked the code!"
+                   FontSize="15"
+                   TextColor="PapayaWhip"
+                   FontFamily="Outfit"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"/>
+
+                    <!-- Stats row -->
+                    <Border BackgroundColor="#2A2A35"
+                    Stroke="#FFD70055"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="16,12"
+                    Margin="0,6,0,4">
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="20">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2" HorizontalOptions="Center">
+                                <Label Text="GUESSES" FontSize="11" TextColor="#FFD700AA" FontFamily="Figtree" HorizontalOptions="Center"/>
+                                <Label x:Name="WinGuesses" Text="0" FontSize="22" FontAttributes="Bold" TextColor="White" FontFamily="Outfit" HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" HorizontalOptions="Center">
+                                <Label Text="TIME" FontSize="11" TextColor="#FFD700AA" FontFamily="Figtree" HorizontalOptions="Center"/>
+                                <Label x:Name="WinTime" Text="00:00" FontSize="22" FontAttributes="Bold" TextColor="White" FontFamily="Outfit" HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                    <Label x:Name="WinSecret"
+                   Text="Code: 1 2 3"
+                   FontSize="14"
+                   TextColor="NavajoWhite"
+                   FontFamily="Figtree"
+                   HorizontalOptions="Center"
+                   Margin="0,2,0,6"/>
+
+                    <!-- Play Again button -->
+                    <Button x:Name="BtnPlayAgain"
+                    Text="▶  Play Again"
+                    Clicked="OnPlayAgain"
+                    BackgroundColor="#FFD700"
+                    TextColor="#1A1A22"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    FontFamily="Vademecu"
+                    CornerRadius="14"
+                    HeightRequest="52"
+                    Margin="0,8,0,0"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Sparkle container (particles are added in code) -->
+            <AbsoluteLayout x:Name="SparkleLayer"
+                    InputTransparent="True"/>
+        </Grid>
+    </Grid>
+</ContentPage>

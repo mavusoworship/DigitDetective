@@ -1,0 +1,87 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <Color x:Key="Surface">#FFFFFF</Color>
+    <Color x:Key="Surface2">#EDF5F6</Color>
+    <Color x:Key="Border">#DCE5E8</Color>
+    <Color x:Key="BorderStrong">#147D92</Color>
+    <Color x:Key="Txt">#20343B</Color>
+    <Color x:Key="TxtSecondary">#53686F</Color>
+    <Color x:Key="Muted">#61747B</Color>
+    <Color x:Key="Hit">#15803D</Color>
+    <Color x:Key="Match">#946B00</Color>
+    <Color x:Key="Danger">#BE3450</Color>
+    <Color x:Key="Bg1">#FAFAFC</Color>
+    <Color x:Key="Bg2">#F0F5F6</Color>
+    <Color x:Key="Bg3">#E4F0F2</Color>
+    <Color x:Key="Accent">#147D92</Color>
+    <Color x:Key="Accent2">#BE3450</Color>
+    <Color x:Key="AccentSoft">#17147D92</Color>
+    <Color x:Key="NeuBackground">#EDF5F6</Color>
+    <Color x:Key="NeuShadowDark">#C9D7DC</Color>
+    <Color x:Key="NeuShadowLight">#FFFFFF</Color>
+    <Color x:Key="NeuAccent">#147D92</Color>
+    <Color x:Key="Ocean_Bg1">#F7FAFD</Color>
+    <Color x:Key="Ocean_Bg2">#EEF4FA</Color>
+    <Color x:Key="Ocean_Bg3">#DFEBF5</Color>
+    <Color x:Key="Ocean_Accent">#2366A6</Color>
+    <Color x:Key="Ocean_Accent2">#147D92</Color>
+    <Color x:Key="Sunset_Bg1">#FFFAFB</Color>
+    <Color x:Key="Sunset_Bg2">#FFF0F2</Color>
+    <Color x:Key="Sunset_Bg3">#FFE1E7</Color>
+    <Color x:Key="Sunset_Accent">#BE3450</Color>
+    <Color x:Key="Sunset_Accent2">#9D4A10</Color>
+    <Color x:Key="Forest_Bg1">#F8FCFA</Color>
+    <Color x:Key="Forest_Bg2">#ECF7EF</Color>
+    <Color x:Key="Forest_Bg3">#DDF0E3</Color>
+    <Color x:Key="Forest_Accent">#237443</Color>
+    <Color x:Key="Forest_Accent2">#526D16</Color>
+    <Color x:Key="Midnight_Bg1">#F8F9FB</Color>
+    <Color x:Key="Midnight_Bg2">#EEF0F5</Color>
+    <Color x:Key="Midnight_Bg3">#E0E5ED</Color>
+    <Color x:Key="Midnight_Accent">#465A71</Color>
+    <Color x:Key="Midnight_Accent2">#147D92</Color>
+    <Color x:Key="Rose_Bg1">#FFFAFD</Color>
+    <Color x:Key="Rose_Bg2">#FFF0F7</Color>
+    <Color x:Key="Rose_Bg3">#F7E1ED</Color>
+    <Color x:Key="Rose_Accent">#A82F65</Color>
+    <Color x:Key="Rose_Accent2">#7B4C94</Color>
+    <Color x:Key="PrimaryText">#FFFFFF</Color>
+    <Color x:Key="Transparent">#00000000</Color>
+    <Color x:Key="TealSoft">#E4F1F3</Color>
+    <Color x:Key="Yellow">#FFD166</Color>
+    <Color x:Key="YellowSoft">#FFF4D7</Color>
+    <Color x:Key="Coral">#F56A79</Color>
+    <Color x:Key="CoralSoft">#FFF0F2</Color>
+    <Color x:Key="KeyShadowColor">#9BAEB5</Color>
+    <Color x:Key="BgDeep">#FAFAFC</Color>
+    <Color x:Key="BgPanel">#FFFFFF</Color>
+    <Color x:Key="BgElevated">#EDF5F6</Color>
+    <Color x:Key="NeonCyan">#147D92</Color>
+    <Color x:Key="NeonMagenta">#BE3450</Color>
+    <Color x:Key="NeonOrange">#946B00</Color>
+    <Color x:Key="NeonPurple">#147D92</Color>
+    <Color x:Key="NeonYellow">#946B00</Color>
+    <Color x:Key="TxtDim">#61747B</Color>
+    <Color x:Key="BorderDanger">#BE3450</Color>
+    <Color x:Key="Accent3">#946B00</Color>
+    <Color x:Key="SurfaceHover">#E4F0F2</Color>
+    <!-- Frosted glass card backgrounds -->
+    <Color x:Key="GlassBgLight">#33FFFFFF</Color>
+    <!-- 20% white -->
+    <Color x:Key="GlassBgDark">#33000000</Color>
+    <!-- 20% black -->
+    <LinearGradientBrush x:Key="GoldGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#554023" Offset="0.0"/>
+        <GradientStop Color="#C99846" Offset="1.0"/>
+    </LinearGradientBrush>
+    <!-- Glass border stroke -->
+    <Color x:Key="GlassStrokeLight">#4DFFFFFF</Color>
+    <!-- 30% white -->
+    <Color x:Key="GlassStrokeDark">#4D000000</Color>
+    <!-- 30% black -->
+
+    <!-- Shadow -->
+    <Color x:Key="ShadowColor">#40000000</Color>
+    <!-- 25% black -->
+</ResourceDictionary>

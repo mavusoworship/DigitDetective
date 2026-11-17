@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="DigitDetective.Views.StatsPage" BackgroundImageSource="stats_design.png" BackgroundColor="{DynamicResource Bg1}" Shell.NavBarIsVisible="False">
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="20,20,20,32" Spacing="20" MaximumWidthRequest="420" HorizontalOptions="Fill">
+
+            <!-- Header -->
+            <Grid ColumnDefinitions="Auto,*">
+                <Button Grid.Column="0" Text="←" Clicked="OnBack" Style="{StaticResource IconBtn}" FontFamily="Figtree" MinimumHeightRequest="48" SemanticProperties.Description="Back to game"/>
+                <VerticalStackLayout Grid.Column="1" Margin="12,0,0,0" VerticalOptions="Center">
+                    <Label Text="Statistics" FontSize="24" FontAttributes="Bold" TextColor="NavajoWhite" FontFamily="HappyFestive"/>
+                    <Label Text="Your detective record" FontSize="13" TextColor="PapayaWhip" CharacterSpacing="0" FontAttributes="Bold" FontFamily="Outfit"/>
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Win rate -->
+            <Border BackgroundColor="{DynamicResource GlassStrokeDark}" Stroke="{DynamicResource GlassStrokeLight}" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="20,24">
+                <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Label Text="Win rate" FontSize="14" FontAttributes="Bold" CharacterSpacing="0" TextColor="NavajoWhite" FontFamily="Outfit"/>
+                        <Label x:Name="StatWinRate" Text="0%" FontSize="48" FontAttributes="Bold" TextColor="PapayaWhip" FontFamily="Outfit"/>
+                        <Label x:Name="StatStreak" Text="Current streak: 0 wins" FontSize="12" TextColor="PapayaWhip" FontFamily="Figtree"/>
+                    </VerticalStackLayout>
+                    <Border Grid.Column="1" WidthRequest="64" HeightRequest="64" BackgroundColor="{DynamicResource GlassBgDark}" Stroke="{DynamicResource GlassStrokeLight}" StrokeThickness="1" StrokeShape="RoundRectangle 8" VerticalOptions="Center">
+                        <Label Text="🏆" FontSize="28" HorizontalOptions="Center" VerticalOptions="Center" FontFamily="Figtree"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Summary -->
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Summary" FontSize="18" FontAttributes="Bold" CharacterSpacing="0" TextColor="NavajoWhite" Margin="4,0" FontFamily="Outfit"/>
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                    <Border Grid.Row="0" Grid.Column="0" BackgroundColor="{DynamicResource GlassStrokeDark}" Stroke="{DynamicResource GlassStrokeLight}" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="12,20">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Played" FontSize="14" FontAttributes="Bold" CharacterSpacing="0" TextColor="NavajoWhite" HorizontalOptions="Center" FontFamily="Outfit"/>
+                            <Label x:Name="StatGames" Text="0" FontSize="30" FontAttributes="Bold" TextColor="PapayaWhip" HorizontalOptions="Center" FontFamily="Outfit"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="0" Grid.Column="1" BackgroundColor="{DynamicResource GlassStrokeDark}" Stroke="{DynamicResource GlassStrokeLight}" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="12,20">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Wins" FontSize="14" FontAttributes="Bold" CharacterSpacing="0" TextColor="NavajoWhite" HorizontalOptions="Center" FontFamily="Outfit"/>
+                            <Label x:Name="StatWins" Text="0" FontSize="30" FontAttributes="Bold" TextColor="PapayaWhip" HorizontalOptions="Center" FontFamily="Outfit"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="0" BackgroundColor="{DynamicResource GlassStrokeDark}" Stroke="{DynamicResource GlassStrokeLight}" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="12,20">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Best guesses" FontSize="14" FontAttributes="Bold" CharacterSpacing="0" TextColor="NavajoWhite" HorizontalOptions="Center" FontFamily="Outfit"/>
+                            <Label x:Name="StatBestGuesses" Text="—" FontSize="30" FontAttributes="Bold" TextColor="PapayaWhip" HorizontalOptions="Center" FontFamily="Outfit"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="1" BackgroundColor="{DynamicResource GlassStrokeDark}" Stroke="{DynamicResource GlassStrokeLight}" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="12,20">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Best time" FontSize="14" FontAttributes="Bold" CharacterSpacing="0" TextColor="NavajoWhite" HorizontalOptions="Center" FontFamily="Outfit"/>
+                            <Label x:Name="StatBestTime" Text="—" FontSize="30" FontAttributes="Bold" TextColor="PapayaWhip" HorizontalOptions="Center" FontFamily="Outfit"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+            </VerticalStackLayout>
+
+            <!-- Recent matches -->
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Recent matches" FontSize="18" FontAttributes="Bold" CharacterSpacing="0" TextColor="NavajoWhite" Margin="4,0" FontFamily="Outfit"/>
+                <CollectionView x:Name="RecentGamesList" HeightRequest="240" SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border BackgroundColor="{DynamicResource GlassStrokeDark}" Stroke="{DynamicResource GlassStrokeLight}" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="14,12" Margin="0,0,0,8">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                        <Label Text="{Binding CodeSummary}" FontAttributes="Bold" FontSize="14" TextColor="NavajoWhite" FontFamily="Outfit" LineBreakMode="WordWrap"/>
+                                        <Label Text="{Binding MatchDetails}" FontSize="12" TextColor="PapayaWhip" FontFamily="Figtree" LineBreakMode="WordWrap"/>
+                                    </VerticalStackLayout>
+                                    <Border Grid.Column="1" BackgroundColor="{DynamicResource GlassBgDark}" Stroke="{DynamicResource GlassStrokeLight}" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="8,4" VerticalOptions="Center">
+                                        <Label Text="{Binding ResultStatus}" FontSize="11" FontAttributes="Bold" TextColor="PapayaWhip" FontFamily="Outfit" LineBreakMode="WordWrap"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                    <CollectionView.EmptyView>
+                        <Border BackgroundColor="{DynamicResource GlassStrokeDark}" Stroke="{DynamicResource GlassStrokeLight}" StrokeThickness="1" StrokeDashArray="4,4" StrokeShape="RoundRectangle 8" Padding="16,28">
+                            <Label Text="No match history found yet." TextColor="PapayaWhip" FontSize="13" HorizontalOptions="Center" HorizontalTextAlignment="Center" FontFamily="Figtree"/>
+                        </Border>
+                    </CollectionView.EmptyView>
+                </CollectionView>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

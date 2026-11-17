@@ -1,0 +1,45 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="DigitDetective.Views.SettingsPage" BackgroundImageSource="setting_design.png" BackgroundColor="{DynamicResource Bg1}" Shell.NavBarIsVisible="False">
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="20,20,20,32" Spacing="20" MaximumWidthRequest="420" HorizontalOptions="Fill">
+            <Grid ColumnDefinitions="Auto,*">
+                <Button Grid.Column="0" Text="←" Clicked="OnBack" Style="{StaticResource IconBtn}" FontFamily="Figtree" MinimumHeightRequest="48" SemanticProperties.Description="Back to game"/>
+                <VerticalStackLayout Grid.Column="1" Margin="12,0,0,0" VerticalOptions="Center">
+                    <Label Text="Settings" FontSize="24" FontAttributes="Bold" TextColor="NavajoWhite" FontFamily="HappyFestive"/>
+                    <Label Text="Make it yours" FontSize="13" TextColor="PapayaWhip" CharacterSpacing="0" FontAttributes="Bold" FontFamily="Outfit"/>
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- ========== MY MUSIC ========== -->
+            <VerticalStackLayout Spacing="14">
+                <Label Text="My music" FontSize="23" BackgroundColor="{DynamicResource GlassBgDark}" FontAttributes="Bold" CharacterSpacing="0" TextColor="PapayaWhip" Margin="4,0" FontFamily="Baranda"/>
+                <Border BackgroundColor="{DynamicResource GlassStrokeDark}" Stroke="{DynamicResource GlassStrokeLight}" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="14,14">
+                    <VerticalStackLayout Spacing="14">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Song for your cases" FontSize="14" FontAttributes="Bold" TextColor="PapayaWhip" FontFamily="Outfit"/>
+                            <Label x:Name="SongName" Text="No song selected" FontSize="12" TextColor="PapayaWhip" LineBreakMode="MiddleTruncation" FontFamily="Figtree"/>
+                            <Label Text="Plays while you are solving a case. Use 🔊 on the game screen to mute it." FontSize="11" TextColor="NavajoWhite" FontFamily="Figtree"/>
+                        </VerticalStackLayout>
+                        <BoxView HeightRequest="1" Color="{DynamicResource Border}"/>
+                        <Button Clicked="OnUploadSong" BorderColor="{DynamicResource Border}" BorderWidth="2" BackgroundColor="{DynamicResource GlassStrokeLight}" FontSize="20" HeightRequest="48" FontFamily="Vademecu" TextColor="Black" MinimumHeightRequest="48" Text="Upload my song" Style="{StaticResource BtnPrimary}" SemanticProperties.Description="Upload my song"/>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- ========== GAME HISTORY ========== -->
+            <VerticalStackLayout Spacing="14">
+                <Label Text="Game history" FontSize="23" BackgroundColor="{DynamicResource GlassBgDark}" FontAttributes="Bold" CharacterSpacing="0" TextColor="PapayaWhip" Margin="4,0" FontFamily="Baranda"/>
+                <Border BackgroundColor="{DynamicResource GlassStrokeDark}" Stroke="{DynamicResource GlassStrokeLight}" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="14,14">
+                    <VerticalStackLayout Spacing="14">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Saved games" FontSize="14" FontAttributes="Bold" TextColor="PapayaWhip" FontFamily="Outfit"/>
+                            <Label x:Name="DbStats" Text="0 games stored" FontSize="12" TextColor="PapayaWhip" FontFamily="Figtree"/>
+                        </VerticalStackLayout>
+                        <BoxView HeightRequest="1" Color="{DynamicResource Border}"/>
+                        <Button Clicked="OnClearHistory" BorderColor="{DynamicResource Border}" BorderWidth="2" FontSize="20" BackgroundColor="{DynamicResource GlassStrokeLight}" HeightRequest="48" FontFamily="Vademecu" TextColor="Black" MinimumHeightRequest="48" Text="Clear game history" Style="{StaticResource BtnDanger}" SemanticProperties.Description="Clear game history"/>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

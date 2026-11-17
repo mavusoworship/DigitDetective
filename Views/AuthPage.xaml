@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="DigitDetective.Views.AuthPage" BackgroundImageSource="auth_design.png" BackgroundColor="{DynamicResource Bg1}" Shell.NavBarIsVisible="False">
+    <ScrollView VerticalOptions="Fill">
+        <Grid Padding="24,48,24,40" HorizontalOptions="Fill" VerticalOptions="Center">
+            <Border MaximumWidthRequest="420" Padding="0" BackgroundColor="{DynamicResource Transparent}" Stroke="{DynamicResource Border}" StrokeThickness="0" StrokeShape="RoundRectangle 8" HorizontalOptions="Fill">
+                <VerticalStackLayout Spacing="28">
+                    <VerticalStackLayout Spacing="24" HorizontalOptions="Center">
+                        <Border Stroke="{DynamicResource GlassStrokeLight}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 16"
+                                Padding="24,20"
+                                BackgroundColor="{DynamicResource GlassBgDark}"
+                                HorizontalOptions="Center"
+                                MaximumWidthRequest="420">
+                            <Border.Shadow>
+                                <Shadow Brush="{DynamicResource ShadowColor}" Offset="0,8" Radius="30" Opacity="0.99"/>
+                            </Border.Shadow>
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Digit Detective" FontSize="50" FontAttributes="Bold" TextColor="NavajoWhite" HorizontalTextAlignment="Center" FontFamily="HappyFestive"/>
+                                <Label Text="Crack the 3-digit code, track your best times, and climb your own leaderboard."
+                                       FontSize="14" TextColor="PapayaWhip" HorizontalTextAlignment="Center" LineBreakMode="WordWrap" FontFamily="Baranda"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Button x:Name="BtnEnter" Text="Enter World of Digits →" Clicked="OnEnter" BackgroundColor="{DynamicResource GlassStrokeLight}" BorderColor="{DynamicResource Border}" BorderWidth="2" TextColor="Black" FontAttributes="Bold" FontSize="20" HeightRequest="54" FontFamily="Vademecu" MinimumHeightRequest="48" Style="{StaticResource BtnPrimary}"/>
+                        <Label Text="Your game history is stored odon this device." FontSize="12" TextColor="PapayaWhip" HorizontalTextAlignment="Center" FontFamily="Figtree"/>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>
