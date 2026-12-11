@@ -25,7 +25,7 @@
 
                     <VerticalStackLayout Spacing="8">
                         <Button x:Name="BtnEnter" Text="Enter World of Digits →" Clicked="OnEnter" BackgroundColor="{DynamicResource GlassStrokeLight}" BorderColor="{DynamicResource Border}" BorderWidth="2" TextColor="Black" FontAttributes="Bold" FontSize="20" HeightRequest="54" FontFamily="Vademecu" MinimumHeightRequest="48" Style="{StaticResource BtnPrimary}"/>
-                        <Label Text="Your game history is stored odon this device." FontSize="12" TextColor="PapayaWhip" HorizontalTextAlignment="Center" FontFamily="Figtree"/>
+                        <Label Text="Your game history is stored on this device." FontSize="12" TextColor="PapayaWhip" HorizontalTextAlignment="Center" FontFamily="Figtree"/>
                     </VerticalStackLayout>
                 </VerticalStackLayout>
             </Border>
