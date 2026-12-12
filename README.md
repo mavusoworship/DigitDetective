@@ -12,13 +12,43 @@ Designed and built by **[Worship Mavuso](https://github.com/mavusoworship)**, Un
 
 ## Contents
 
-1. [How it works](#how-it-works)
-2. [How to play](#how-to-play)
-3. [Features](#features)
-4. [How to run it](#how-to-run-it)
-5. [A quick test](#a-quick-test)
-6. [Technology](#technology)
-7. [Project structure](#project-structure)
+1. [Screenshots](#screenshots)
+2. [How it works](#how-it-works)
+3. [How to play](#how-to-play)
+4. [Features](#features)
+5. [How to run it](#how-to-run-it)
+6. [A quick test](#a-quick-test)
+7. [Technology](#technology)
+8. [Project structure](#project-structure)
+
+---
+
+## Screenshots
+
+Running on Android.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/welcome.jpg" width="250" alt="Welcome screen"></td>
+    <td align="center"><img src="docs/screenshots/new-case.jpg" width="250" alt="Entering the first guess"></td>
+    <td align="center"><img src="docs/screenshots/game-in-progress.jpg" width="250" alt="Game in progress with the guess history"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Welcome</b><br>Enter the world of digits.</td>
+    <td align="center"><b>New case</b><br>Enter a guess on the keypad; the timer is running.</td>
+    <td align="center"><b>Detective work</b><br>Hits and matches for every guess in the history.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/case-closed.jpg" width="250" alt="Case closed screen"></td>
+    <td align="center"><img src="docs/screenshots/statistics.jpg" width="250" alt="Statistics page"></td>
+    <td align="center"><img src="docs/screenshots/settings.jpg" width="250" alt="Settings page"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Case closed!</b><br>Guesses, time and the code once you crack it.</td>
+    <td align="center"><b>Statistics</b><br>Win rate, streak, best guesses, best time and recent matches.</td>
+    <td align="center"><b>Settings</b><br>Your own music and saved game history.</td>
+  </tr>
+</table>
 
 ---
 
